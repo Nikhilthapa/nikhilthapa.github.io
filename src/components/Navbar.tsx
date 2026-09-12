@@ -14,6 +14,8 @@ const NAV_LINKS = [
   { label: "Skills", href: "#skills" },
   { label: "Projects", href: "#projects" },
   { label: "Experience", href: "#experience" },
+  { label: "Certifications", href: "#certifications" },
+  { label: "Blogs", href: "#blogs" },
   { label: "Contact", href: "#contact" },
 ];
 
@@ -82,7 +84,7 @@ const Navbar = () => {
             </Button>
           </a>
           <a
-            href="/Nikhil_thapa_full_stack.pdf"
+            href="/Nkhil_FS.pdf"
             download="Nikhil_Thapa_Resume.pdf"
             className="ml-2"
           >
@@ -138,7 +140,7 @@ const Navbar = () => {
             </div>
 
             <a
-              href="/Nikhil_thapa_full_stack.pdf"
+              href="/Nkhil_FS.pdf"
               download="Nikhil_Thapa_Resume.pdf"
               className="mt-4 block"
             >

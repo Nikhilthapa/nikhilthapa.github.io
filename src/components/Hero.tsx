@@ -85,7 +85,7 @@ const Hero = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <a
-            href="/Nikhil_thapa_full_stack.pdf"
+            href="/Nkhil_FS.pdf"
             download="Nikhil_Thapa_Resume.pdf"
           >
             <Button size="lg" className="group relative overflow-hidden">
