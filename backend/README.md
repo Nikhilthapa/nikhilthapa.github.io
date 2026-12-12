@@ -51,7 +51,22 @@ Chat loads portfolio at startup, splits it into chunks (projects, skills, experi
 npm run validate:content
 ```
 
+## Vercel deploy
+
+1. **Root Directory** in Vercel: `backend`
+2. **Environment variables**: `LLM_PROVIDER`, `GOOGLE_API_KEY`, `GEMINI_MODEL`, `CORS_ORIGINS` (include `https://nikhilthapa.github.io` and your `https://*.vercel.app` URL)
+3. Before push, sync portfolio JSON into the deploy bundle:
+
+   ```bash
+   npm run sync:content
+   ```
+
+   Commit `backend/content/portfolio.json` (or run sync in CI).
+
+4. Entry for Vercel FastAPI: [`app/index.py`](app/index.py) exports `app`.
+
+If `/health` works but `/api/portfolio` fails, check **Logs** in Vercel — usually missing `backend/content/portfolio.json`.
+
 ## Next steps
 
 - `scripts/ingest.py` + vector store (Chroma/pgvector)
-- Frontend chat widget → `VITE_CHAT_API_URL`

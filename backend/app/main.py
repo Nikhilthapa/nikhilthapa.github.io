@@ -13,8 +13,12 @@ from app.services.portfolio_loader import load_portfolio
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    portfolio_data = load_portfolio()
-    app.state.content_chunks = build_chunks(portfolio_data)
+    try:
+        portfolio_data = load_portfolio()
+        app.state.content_chunks = build_chunks(portfolio_data)
+    except Exception:
+        # Serverless cold start: do not crash the whole function if JSON is missing
+        app.state.content_chunks = []
     yield
 
 

@@ -1,0 +1,311 @@
+{
+  "person": {
+    "name": "Nikhil Thapa",
+    "roleTitle": "Full-Stack AI Developer",
+    "availabilityBadge": "Open to Full-Stack & AI Engineering roles",
+    "footerTagline": "Full-Stack AI Developer · Building backend-heavy, AI-powered products.",
+    "summary": "Backend-heavy full-stack engineer with {yearsOfExperience} building scalable systems and AI-powered products. I design robust APIs and services with Node.js, NestJS, FastAPI, and Python, ship modern interfaces with React, Next.js, and TypeScript, and integrate LLMs, RAG pipelines, and LangChain into production workflows — all backed by PostgreSQL, MongoDB, Docker, and Kafka.",
+    "email": "get.nikhil1@gmail.com",
+    "phone": "+91 7007661938",
+    "location": "Noida, India",
+    "social": {
+      "github": "https://github.com/Nikhilthapa",
+      "linkedin": "https://www.linkedin.com/in/nikhil-thapa-23317918a/"
+    },
+    "resume": {
+      "path": "/Nkhil_FS.pdf",
+      "downloadFilename": "Nikhil_Thapa_Resume.pdf"
+    }
+  },
+  "career": {
+    "startDate": "2023-06-01"
+  },
+  "sections": {
+    "skills": {
+      "eyebrow": "What I bring",
+      "title": "Technical Skills",
+      "subtitle": "A full-stack, backend-heavy toolkit for shipping scalable systems and AI-powered products end to end."
+    },
+    "projects": {
+      "eyebrow": "Selected work",
+      "title": "Featured Projects",
+      "subtitle": "Real-world systems spanning backend architecture, full-stack delivery, and applied AI."
+    },
+    "experienceImpact": {
+      "eyebrow": "Track record",
+      "title": "Experience & Impact",
+      "subtitle": "Proven track record of delivering high-impact, full-stack solutions and leading technical initiatives."
+    },
+    "experienceTimeline": {
+      "title": "Professional Experience"
+    },
+    "certifications": {
+      "eyebrow": "Continuous learning",
+      "title": "Certifications",
+      "subtitle": "Credentials earned to stay current with modern AI tooling and best practices."
+    },
+    "blogs": {
+      "eyebrow": "Writing",
+      "title": "Technical Blogs",
+      "subtitle": "Notes and deep-dives on backend architecture, system design, and AI tooling — published on Medium."
+    },
+    "contact": {
+      "eyebrow": "Get in touch",
+      "title": "Let's Build Something",
+      "subtitle": "Open to full-stack and AI engineering opportunities — always happy to discuss ambitious backend and product ideas."
+    }
+  },
+  "navigation": [
+    { "id": "home", "label": "Home", "href": "#home" },
+    { "id": "skills", "label": "Skills", "href": "#skills" },
+    { "id": "projects", "label": "Projects", "href": "#projects" },
+    { "id": "experience", "label": "Experience", "href": "#experience" },
+    { "id": "certifications", "label": "Certifications", "href": "#certifications" },
+    { "id": "blogs", "label": "Blogs", "href": "#blogs" },
+    { "id": "contact", "label": "Contact", "href": "#contact" }
+  ],
+  "skillCategories": [
+    {
+      "id": "languages",
+      "title": "Languages",
+      "icon": "braces",
+      "skills": ["TypeScript", "JavaScript", "Python", "SQL"]
+    },
+    {
+      "id": "backend-apis",
+      "title": "Backend & APIs",
+      "icon": "server",
+      "skills": ["Node.js", "NestJS", "Express.js", "FastAPI", "REST & GraphQL"]
+    },
+    {
+      "id": "frontend",
+      "title": "Frontend",
+      "icon": "layout-template",
+      "skills": ["React", "Next.js", "TypeScript", "Tailwind CSS"]
+    },
+    {
+      "id": "ai-llm",
+      "title": "AI / LLM Engineering",
+      "icon": "sparkles",
+      "skills": [
+        "LangChain",
+        "RAG Pipelines",
+        "LLM APIs (OpenAI)",
+        "Vector Databases",
+        "Prompt Engineering"
+      ]
+    },
+    {
+      "id": "databases",
+      "title": "Databases",
+      "icon": "database",
+      "skills": ["PostgreSQL", "MongoDB", "Redis", "Elasticsearch"]
+    },
+    {
+      "id": "cloud-devops",
+      "title": "Cloud & DevOps",
+      "icon": "cloud",
+      "skills": ["Docker", "Kubernetes", "AWS", "Apache Kafka", "CI/CD"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "ai-knowledge-assistant-rag",
+      "title": "AI Knowledge Assistant (RAG)",
+      "description": "Built an internal AI assistant that answers questions over private company documents using retrieval-augmented generation, cutting support lookup time significantly for the team.",
+      "role": "Full-Stack AI Developer",
+      "responsibilities": [
+        "Designed a RAG pipeline with chunking, embeddings, and a vector store for accurate document retrieval",
+        "Orchestrated LLM calls and context injection with LangChain",
+        "Built a FastAPI backend exposing chat and ingestion endpoints",
+        "Shipped a Next.js chat interface with streaming responses"
+      ],
+      "technologies": [
+        "LangChain",
+        "FastAPI",
+        "Next.js",
+        "OpenAI API",
+        "Vector DB",
+        "PostgreSQL"
+      ],
+      "icon": "sparkles",
+      "featured": true
+    },
+    {
+      "id": "ecommerce-microservices",
+      "title": "E-Commerce Microservices Platform",
+      "description": "Designed and implemented a scalable microservices architecture handling 100K+ daily transactions. Built with Node.js/NestJS, PostgreSQL, Redis, and deployed on AWS with Docker.",
+      "role": "Lead Backend Developer",
+      "responsibilities": [
+        "Architected microservices using Domain-Driven Design principles",
+        "Implemented event-driven communication with Apache Kafka",
+        "Optimized database queries reducing response time by 60%",
+        "Set up monitoring and alerting with Prometheus and Grafana"
+      ],
+      "technologies": [
+        "Node.js",
+        "NestJS",
+        "PostgreSQL",
+        "Redis",
+        "Kafka",
+        "Docker",
+        "AWS"
+      ],
+      "icon": "server"
+    },
+    {
+      "id": "realtime-analytics-api",
+      "title": "Real-time Analytics API",
+      "description": "Developed a high-throughput analytics API processing 1M+ events per minute. Used Node.js and TypeScript for performance-critical services with efficient data aggregation pipelines.",
+      "role": "Senior Backend Engineer",
+      "responsibilities": [
+        "Built high-performance NestJS services with low-latency response times",
+        "Designed efficient data aggregation algorithms",
+        "Implemented real-time streaming with Apache Kafka",
+        "Optimized memory usage reducing infrastructure costs by 40%"
+      ],
+      "technologies": [
+        "Node.js",
+        "NestJS",
+        "TypeScript",
+        "Apache Kafka",
+        "Redis",
+        "Kubernetes"
+      ],
+      "icon": "database"
+    },
+    {
+      "id": "cloud-native-payment-gateway",
+      "title": "Cloud-Native Payment Gateway",
+      "description": "Built a secure, PCI-compliant payment processing system handling $10M+ monthly transactions. Implemented with Python FastAPI and deployed on AWS with full observability.",
+      "role": "Backend Architect",
+      "responsibilities": [
+        "Designed secure payment processing workflows",
+        "Implemented PCI DSS compliance measures",
+        "Built automated testing and deployment pipelines",
+        "Achieved 99.99% uptime with zero payment failures"
+      ],
+      "technologies": ["Python", "FastAPI", "PostgreSQL", "AWS", "Terraform"],
+      "icon": "cloud"
+    }
+  ],
+  "achievements": [
+    {
+      "id": "performance-optimization",
+      "title": "Performance Optimization Expert",
+      "description": "Reduced API response times by 75% across multiple full-stack projects through strategic caching, database optimization, and code refactoring.",
+      "metrics": "75% faster response times",
+      "badge": "Performance",
+      "icon": "award"
+    },
+    {
+      "id": "scalability-champion",
+      "title": "Scalability Champion",
+      "description": "Designed systems handling 10x traffic growth without performance degradation. Implemented auto-scaling and load balancing strategies across backend services.",
+      "metrics": "10x traffic increase",
+      "badge": "Scalability",
+      "icon": "trending-up"
+    },
+    {
+      "id": "team-leadership",
+      "title": "Team Leadership",
+      "description": "Led a team of 8 developers across 3 major projects spanning backend and frontend. Mentored junior developers and established coding standards and best practices.",
+      "metrics": "8 team members",
+      "badge": "Leadership",
+      "icon": "users"
+    },
+    {
+      "id": "innovation-award",
+      "title": "Innovation Award",
+      "description": "Received company-wide recognition for implementing event-driven architecture and early AI tooling that reduced system coupling and improved reliability.",
+      "metrics": "99.99% uptime",
+      "badge": "Innovation",
+      "icon": "zap"
+    }
+  ],
+  "experience": [
+    {
+      "id": "sparix-global",
+      "company": "Sparix Global",
+      "position": "Full Stack Developer",
+      "period": "Nov 2025 – Present",
+      "description": "Building and scaling backend services and AI-powered features for enterprise applications"
+    },
+    {
+      "id": "the-return-journey",
+      "company": "The Return Journey",
+      "position": "Backend Developer",
+      "period": "Jan 2024 – Oct 2025",
+      "description": "Built and maintained high-throughput data processing pipelines"
+    },
+    {
+      "id": "tekniko-global",
+      "company": "Tekniko Global",
+      "position": "Backend Developer",
+      "period": "June 2023 – Dec 2023",
+      "description": "Leading backend development for enterprise-scale applications serving 1M+ users"
+    }
+  ],
+  "certifications": [
+    {
+      "id": "claude-with-anthropic",
+      "title": "Claude with Anthropic",
+      "issuer": "Anthropic",
+      "description": "Completed training on building and working with Claude, covering prompting, tool use, and best practices for developing with Anthropic's models.",
+      "file": "/certifications/claude_with_anthropic.pdf"
+    },
+    {
+      "id": "intro-agent-skills",
+      "title": "Introduction to Agent Skills",
+      "issuer": "Anthropic",
+      "description": "Completed training on designing and building agent skills, covering core concepts for extending AI agents with reusable capabilities.",
+      "file": "/certifications/intro_agent_skill.pdf"
+    }
+  ],
+  "blogs": [
+    {
+      "id": "pub-sub-model-explained",
+      "title": "Publish/Subscribe Model Explained (Like You're Building It Tomorrow)",
+      "platform": "Medium",
+      "description": "A practical, no-fluff walkthrough of the publish/subscribe pattern — how producers, brokers, and consumers fit together, and how you'd actually reach for it while designing a real system.",
+      "tags": ["System Design", "Messaging", "Distributed Systems"],
+      "url": "https://medium.com/@nikhilsinghthapa13nov/publish-subscribe-model-explained-like-youre-building-it-tomorrow-3111d0d34624"
+    }
+  ],
+  "contact": {
+    "items": [
+      {
+        "id": "email",
+        "type": "email",
+        "label": "Email",
+        "value": "get.nikhil1@gmail.com",
+        "href": "mailto:get.nikhil1@gmail.com"
+      },
+      {
+        "id": "phone",
+        "type": "phone",
+        "label": "Phone",
+        "value": "+91 7007661938",
+        "href": "tel:+917007661938"
+      },
+      {
+        "id": "location",
+        "type": "location",
+        "label": "Location",
+        "value": "Noida, India"
+      }
+    ],
+    "social": [
+      {
+        "id": "github",
+        "label": "GitHub",
+        "href": "https://github.com/Nikhilthapa"
+      },
+      {
+        "id": "linkedin",
+        "label": "LinkedIn",
+        "href": "https://www.linkedin.com/in/nikhil-thapa-23317918a/"
+      }
+    ]
+  }
+}
