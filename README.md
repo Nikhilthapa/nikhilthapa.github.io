@@ -7,13 +7,23 @@ React + Vite site; content is loaded at runtime from the FastAPI backend (`GET /
 1. **API** (port 8000): `cd backend && source .venv/bin/activate && uvicorn app.main:app --reload --port 8000`
 2. **Site** (port 8080): `npm run dev`
 
-Optional root `.env`:
+### API URL (frontend) — not a secret
+
+`VITE_PORTFOLIO_API_URL` is **baked into the JS at build time** and is **public** (anyone can read it in DevTools). Only **backend** keys (e.g. `GOOGLE_API_KEY`) are secrets — those live in **Vercel → Settings → Environment Variables**, not in the React app.
+
+| Environment | File | Typical value |
+|-------------|------|----------------|
+| Local `npm run dev` | `.env` (gitignored) | `http://127.0.0.1:8000` |
+| Production `npm run build` | `.env.production` | `https://nikhilthapa-github-io.vercel.app` |
+
+Deploy to GitHub Pages:
 
 ```bash
-VITE_PORTFOLIO_API_URL=http://127.0.0.1:8000
+npm run build    # uses .env.production
+npm run deploy
 ```
 
-For production builds (e.g. GitHub Pages), set `VITE_PORTFOLIO_API_URL` to your deployed API URL before `npm run build`.
+On **Vercel (backend)**, set `CORS_ORIGINS` to include `https://nikhilthapa.github.io` (and your Vercel URL if you test from there).
 
 ---
 
