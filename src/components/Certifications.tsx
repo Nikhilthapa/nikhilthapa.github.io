@@ -5,25 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Award, ExternalLink, Download } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { fadeInUp, staggerContainer, viewport, hoverLift } from "@/lib/motion";
-
-const certifications = [
-  {
-    title: "Claude with Anthropic",
-    issuer: "Anthropic",
-    description:
-      "Completed training on building and working with Claude, covering prompting, tool use, and best practices for developing with Anthropic's models.",
-    file: "/certifications/claude_with_anthropic.pdf",
-  },
-  {
-    title: "Introduction to Agent Skills",
-    issuer: "Anthropic",
-    description:
-      "Completed training on designing and building agent skills, covering core concepts for extending AI agents with reusable capabilities.",
-    file: "/certifications/intro_agent_skill.pdf",
-  },
-];
+import { usePortfolio } from "@/contexts/portfolio-context";
 
 const Certifications = () => {
+  const { certifications, sections } = usePortfolio();
+  const copy = sections.certifications;
   return (
     <section
       id="certifications"
@@ -31,9 +17,9 @@ const Certifications = () => {
     >
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
-          eyebrow="Continuous learning"
-          title="Certifications"
-          subtitle="Credentials earned to stay current with modern AI tooling and best practices."
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          subtitle={copy.subtitle}
         />
 
         <motion.div
@@ -44,7 +30,7 @@ const Certifications = () => {
           className="grid grid-cols-1 sm:grid-cols-2 gap-6 md:gap-8 max-w-3xl mx-auto"
         >
           {certifications.map((cert) => (
-            <motion.div key={cert.title} variants={fadeInUp} className="h-full">
+            <motion.div key={cert.id} variants={fadeInUp} className="h-full">
               <motion.div whileHover={hoverLift} className="h-full">
                 <Card className="group h-full flex flex-col bg-card border-border transition-shadow duration-300 hover:shadow-card">
                   <CardContent className="p-6 flex flex-col h-full">
@@ -81,7 +67,7 @@ const Certifications = () => {
                         download
                         className="flex-1 min-w-[120px]"
                       >
-                        <Button size="sm" className="w-full">
+                        <Button variant="outline" size="sm" className="w-full">
                           <Download className="h-4 w-4" />
                           Download
                         </Button>

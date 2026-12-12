@@ -1,4 +1,23 @@
-# React + Vite
+# Nikhil Thapa — portfolio
+
+React + Vite site; content is loaded at runtime from the FastAPI backend (`GET /api/portfolio`), which reads [`content/portfolio.json`](content/portfolio.json).
+
+### Local dev
+
+1. **API** (port 8000): `cd backend && source .venv/bin/activate && uvicorn app.main:app --reload --port 8000`
+2. **Site** (port 8080): `npm run dev`
+
+Optional root `.env`:
+
+```bash
+VITE_PORTFOLIO_API_URL=http://127.0.0.1:8000
+```
+
+For production builds (e.g. GitHub Pages), set `VITE_PORTFOLIO_API_URL` to your deployed API URL before `npm run build`.
+
+---
+
+# React + Vite (template notes)
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 

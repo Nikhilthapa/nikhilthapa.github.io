@@ -9,17 +9,10 @@ import {
   SheetTitle,
 } from "@/components/ui/sheet";
 
-const NAV_LINKS = [
-  { label: "Home", href: "#home" },
-  { label: "Skills", href: "#skills" },
-  { label: "Projects", href: "#projects" },
-  { label: "Experience", href: "#experience" },
-  { label: "Certifications", href: "#certifications" },
-  { label: "Blogs", href: "#blogs" },
-  { label: "Contact", href: "#contact" },
-];
+import { usePortfolio } from "@/contexts/portfolio-context";
 
 const Navbar = () => {
+  const { navigation, person } = usePortfolio();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -50,8 +43,8 @@ const Navbar = () => {
         </a>
 
         <ul className="hidden md:flex items-center gap-8 font-medium text-sm text-muted-foreground">
-          {NAV_LINKS.map((link) => (
-            <li key={link.href}>
+          {navigation.map((link) => (
+            <li key={link.id}>
               <a
                 href={link.href}
                 className="relative py-1 transition-colors hover:text-foreground after:absolute after:left-0 after:-bottom-1 after:h-px after:w-0 after:bg-primary after:transition-all hover:after:w-full"
@@ -64,7 +57,7 @@ const Navbar = () => {
 
         <div className="hidden md:flex items-center gap-2">
           <a
-            href="https://github.com/Nikhilthapa"
+            href={person.social.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -74,7 +67,7 @@ const Navbar = () => {
             </Button>
           </a>
           <a
-            href="https://www.linkedin.com/in/nikhil-thapa-23317918a/"
+            href={person.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -84,8 +77,8 @@ const Navbar = () => {
             </Button>
           </a>
           <a
-            href="/Nkhil_FS.pdf"
-            download="Nikhil_Thapa_Resume.pdf"
+            href={person.resume.path}
+            download={person.resume.downloadFilename}
             className="ml-2"
           >
             <Button size="sm" className="group">
@@ -104,9 +97,9 @@ const Navbar = () => {
           <SheetContent side="right" className="w-[280px]">
             <SheetTitle className="font-display">Menu</SheetTitle>
             <div className="mt-8 flex flex-col gap-1">
-              {NAV_LINKS.map((link) => (
+              {navigation.map((link) => (
                 <a
-                  key={link.href}
+                  key={link.id}
                   href={link.href}
                   onClick={() => setOpen(false)}
                   className="rounded-md px-3 py-3 text-base font-medium text-foreground/90 hover:bg-secondary hover:text-primary transition-colors"
@@ -118,7 +111,7 @@ const Navbar = () => {
 
             <div className="mt-8 flex items-center gap-2">
               <a
-                href="https://github.com/Nikhilthapa"
+                href={person.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
@@ -128,7 +121,7 @@ const Navbar = () => {
                 </Button>
               </a>
               <a
-                href="https://www.linkedin.com/in/nikhil-thapa-23317918a/"
+                href={person.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
@@ -140,8 +133,8 @@ const Navbar = () => {
             </div>
 
             <a
-              href="/Nkhil_FS.pdf"
-              download="Nikhil_Thapa_Resume.pdf"
+              href={person.resume.path}
+              download={person.resume.downloadFilename}
               className="mt-4 block"
             >
               <Button className="w-full">

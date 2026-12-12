@@ -5,19 +5,11 @@ import { Button } from "@/components/ui/button";
 import { Newspaper, ArrowUpRight } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { fadeInUp, staggerContainer, viewport, hoverLift } from "@/lib/motion";
-
-const blogs = [
-  {
-    title: "Publish/Subscribe Model Explained (Like You're Building It Tomorrow)",
-    platform: "Medium",
-    description:
-      "A practical, no-fluff walkthrough of the publish/subscribe pattern — how producers, brokers, and consumers fit together, and how you'd actually reach for it while designing a real system.",
-    tags: ["System Design", "Messaging", "Distributed Systems"],
-    url: "https://medium.com/@nikhilsinghthapa13nov/publish-subscribe-model-explained-like-youre-building-it-tomorrow-3111d0d34624",
-  },
-];
+import { usePortfolio } from "@/contexts/portfolio-context";
 
 const Blogs = () => {
+  const { blogs, sections } = usePortfolio();
+  const copy = sections.blogs;
   return (
     <section
       id="blogs"
@@ -25,9 +17,9 @@ const Blogs = () => {
     >
       <div className="max-w-6xl mx-auto px-6">
         <SectionHeading
-          eyebrow="Writing"
-          title="Technical Blogs"
-          subtitle="Notes and deep-dives on backend architecture, system design, and AI tooling — published on Medium."
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          subtitle={copy.subtitle}
         />
 
         <motion.div
@@ -38,7 +30,7 @@ const Blogs = () => {
           className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-4xl mx-auto"
         >
           {blogs.map((blog) => (
-            <motion.div key={blog.title} variants={fadeInUp} className="h-full">
+            <motion.div key={blog.id} variants={fadeInUp} className="h-full">
               <motion.div whileHover={hoverLift} className="h-full">
                 <a
                   href={blog.url}
@@ -60,11 +52,11 @@ const Blogs = () => {
                       <h3 className="text-lg font-semibold mb-2 group-hover:text-primary transition-colors">
                         {blog.title}
                       </h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm mb-6 flex-1">
+                      <p className="text-muted-foreground leading-relaxed text-sm mb-4 flex-1">
                         {blog.description}
                       </p>
 
-                      <div className="flex flex-wrap gap-2 mb-6">
+                      <div className="flex flex-wrap gap-2 mb-4">
                         {blog.tags.map((tag) => (
                           <Badge key={tag} variant="secondary" className="text-xs">
                             {tag}
@@ -72,16 +64,17 @@ const Blogs = () => {
                         ))}
                       </div>
 
-                      <div className="mt-auto">
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="w-full pointer-events-none"
-                        >
-                          Read on Medium
-                          <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                        </Button>
-                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        className="w-fit px-0 text-primary group-hover:underline"
+                        asChild
+                      >
+                        <span>
+                          Read on {blog.platform}
+                          <ArrowUpRight className="ml-1 h-4 w-4" />
+                        </span>
+                      </Button>
                     </CardContent>
                   </Card>
                 </a>

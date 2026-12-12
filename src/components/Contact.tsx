@@ -1,44 +1,15 @@
 import { motion } from "framer-motion";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Mail, Phone, MapPin, Github, Linkedin } from "lucide-react";
+import { Mail } from "lucide-react";
 import SectionHeading from "@/components/SectionHeading";
 import { fadeInUp, staggerContainer, viewport } from "@/lib/motion";
-
-const contactInfo = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "get.nikhil1@gmail.com",
-    href: "mailto:get.nikhil1@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 7007661938",
-    href: "tel:+917007661938",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "Noida, India",
-  },
-];
-
-const socialLinks = [
-  {
-    icon: Github,
-    label: "GitHub",
-    href: "https://github.com/Nikhilthapa",
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/nikhil-thapa-23317918a/",
-  },
-];
+import { usePortfolio } from "@/contexts/portfolio-context";
+import { contactItemIconMap, socialIconMap } from "@/lib/contact-icons";
 
 const Contact = () => {
+  const { contact, person, sections } = usePortfolio();
+  const copy = sections.contact;
   return (
     <section
       id="contact"
@@ -46,9 +17,9 @@ const Contact = () => {
     >
       <div className="max-w-4xl mx-auto px-6">
         <SectionHeading
-          eyebrow="Get in touch"
-          title="Let's Build Something"
-          subtitle="Open to full-stack and AI engineering opportunities — always happy to discuss ambitious backend and product ideas."
+          eyebrow={copy.eyebrow}
+          title={copy.title}
+          subtitle={copy.subtitle}
         />
 
         <motion.div
@@ -71,8 +42,8 @@ const Contact = () => {
                     Contact Information
                   </h3>
                   <div className="space-y-2">
-                    {contactInfo.map((contact) => {
-                      const Icon = contact.icon;
+                    {contact.items.map((item) => {
+                      const Icon = contactItemIconMap[item.type];
                       const content = (
                         <>
                           <div className="p-2 rounded-lg bg-primary/10 text-primary group-hover:bg-primary group-hover:text-primary-foreground transition-colors">
@@ -80,19 +51,19 @@ const Contact = () => {
                           </div>
                           <div>
                             <div className="text-sm text-muted-foreground">
-                              {contact.label}
+                              {item.label}
                             </div>
                             <div className="font-medium group-hover:text-primary transition-colors">
-                              {contact.value}
+                              {item.value}
                             </div>
                           </div>
                         </>
                       );
                       return (
-                        <motion.div key={contact.label} variants={fadeInUp}>
-                          {contact.href ? (
+                        <motion.div key={item.id} variants={fadeInUp}>
+                          {item.href ? (
                             <a
-                              href={contact.href}
+                              href={item.href}
                               className="flex items-center gap-4 p-3 rounded-lg hover:bg-secondary/50 transition-colors group"
                             >
                               {content}
@@ -111,11 +82,11 @@ const Contact = () => {
                 <div>
                   <h3 className="text-xl font-semibold mb-6">Social Media</h3>
                   <div className="space-y-2 mb-8">
-                    {socialLinks.map((social) => {
-                      const Icon = social.icon;
+                    {contact.social.map((social) => {
+                      const Icon = socialIconMap[social.id] ?? Mail;
                       return (
                         <motion.a
-                          key={social.label}
+                          key={social.id}
                           variants={fadeInUp}
                           href={social.href}
                           target="_blank"
@@ -134,7 +105,7 @@ const Contact = () => {
                   </div>
 
                   <motion.div variants={fadeInUp}>
-                    <a href="mailto:get.nikhil1@gmail.com">
+                    <a href={`mailto:${person.email}`}>
                       <Button size="lg" className="w-full">
                         <Mail className="mr-2 h-4 w-4" />
                         Send Message

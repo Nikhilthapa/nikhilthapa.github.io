@@ -1,8 +1,11 @@
 import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { usePortfolio } from "@/contexts/portfolio-context";
 
 const Footer = () => {
+  const { person } = usePortfolio();
   const year = new Date().getFullYear();
+  const firstName = person.name.split(" ")[0];
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -13,17 +16,16 @@ const Footer = () => {
       <div className="max-w-6xl mx-auto px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
         <div className="text-center md:text-left">
           <a href="#home" className="font-display font-bold text-lg">
-            Nikhil<span className="text-primary">.</span>
+            {firstName}<span className="text-primary">.</span>
           </a>
           <p className="text-sm text-muted-foreground mt-1">
-            Full-Stack AI Developer &middot; Building backend-heavy, AI-powered
-            products.
+            {person.footerTagline}
           </p>
         </div>
 
         <div className="flex items-center gap-2">
           <a
-            href="mailto:get.nikhil1@gmail.com"
+            href={`mailto:${person.email}`}
             aria-label="Email"
           >
             <Button variant="ghost" size="icon">
@@ -31,7 +33,7 @@ const Footer = () => {
             </Button>
           </a>
           <a
-            href="https://github.com/Nikhilthapa"
+            href={person.social.github}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub"
@@ -41,7 +43,7 @@ const Footer = () => {
             </Button>
           </a>
           <a
-            href="https://www.linkedin.com/in/nikhil-thapa-23317918a/"
+            href={person.social.linkedin}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="LinkedIn"
@@ -64,7 +66,7 @@ const Footer = () => {
 
       <div className="border-t border-border/60">
         <p className="max-w-6xl mx-auto px-6 py-5 text-center md:text-left text-xs text-muted-foreground font-mono">
-          &copy; {year} Nikhil Thapa. Built with React, TypeScript &amp; Tailwind CSS.
+          &copy; {year} {person.name}. Built with React, TypeScript &amp; Tailwind CSS.
         </p>
       </div>
     </footer>

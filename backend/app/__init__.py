@@ -1,0 +1,1 @@
+"""Portfolio backend package (FastAPI and RAG to be added)."""

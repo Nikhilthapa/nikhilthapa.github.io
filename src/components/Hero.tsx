@@ -3,10 +3,14 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Mail, Github, Linkedin, Download, ChevronDown } from "lucide-react";
 import { fadeInUp, staggerContainer } from "@/lib/motion";
+import { usePortfolio } from "@/contexts/portfolio-context";
+import { formatPersonSummary } from "@/lib/portfolio";
 import { getYearsOfExperience } from "@/lib/utils";
 
 const Hero = () => {
-  const yearsOfExperience = getYearsOfExperience();
+  const { person, career } = usePortfolio();
+  const yearsOfExperience = getYearsOfExperience(new Date(career.startDate));
+  const summary = formatPersonSummary(yearsOfExperience, person.summary);
 
   return (
     <section
@@ -40,7 +44,7 @@ const Hero = () => {
             className="mb-6 text-sm font-medium border border-border/60"
           >
             <span className="mr-2 inline-block h-2 w-2 rounded-full bg-primary animate-glow-pulse" />
-            Open to Full-Stack &amp; AI Engineering roles
+            {person.availabilityBadge}
           </Badge>
         </motion.div>
 
@@ -48,36 +52,21 @@ const Hero = () => {
           variants={fadeInUp}
           className="text-5xl md:text-7xl font-bold mb-5 leading-[1.05]"
         >
-          Nikhil Thapa
+          {person.name}
         </motion.h1>
 
         <motion.h2
           variants={fadeInUp}
           className="text-2xl md:text-3xl font-display font-semibold mb-8 text-gradient"
         >
-          Full-Stack AI Developer
+          {person.roleTitle}
         </motion.h2>
 
         <motion.p
           variants={fadeInUp}
           className="text-lg md:text-xl text-foreground/80 max-w-3xl mx-auto leading-relaxed mb-6"
         >
-          Backend-heavy full-stack engineer with {yearsOfExperience} building
-          scalable systems and AI-powered products. I design robust APIs and
-          services with{" "}
-          <span className="text-foreground font-medium">
-            Node.js, NestJS, FastAPI, and Python
-          </span>
-          , ship modern interfaces with{" "}
-          <span className="text-foreground font-medium">
-            React, Next.js, and TypeScript
-          </span>
-          , and integrate{" "}
-          <span className="text-foreground font-medium">
-            LLMs, RAG pipelines, and LangChain
-          </span>{" "}
-          into production workflows &mdash; all backed by PostgreSQL, MongoDB,
-          Docker, and Kafka.
+          {summary}
         </motion.p>
 
         <motion.div
@@ -85,8 +74,8 @@ const Hero = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center items-center"
         >
           <a
-            href="/Nkhil_FS.pdf"
-            download="Nikhil_Thapa_Resume.pdf"
+            href={person.resume.path}
+            download={person.resume.downloadFilename}
           >
             <Button size="lg" className="group relative overflow-hidden">
               <Download className="mr-2 h-4 w-4 transition-transform group-hover:-translate-y-0.5" />
@@ -94,7 +83,7 @@ const Hero = () => {
             </Button>
           </a>
           <div className="flex gap-3">
-            <a href="mailto:get.nikhil1@gmail.com" aria-label="Email">
+            <a href={`mailto:${person.email}`} aria-label="Email">
               <Button
                 variant="outline"
                 size="icon"
@@ -104,7 +93,7 @@ const Hero = () => {
               </Button>
             </a>
             <a
-              href="https://github.com/Nikhilthapa"
+              href={person.social.github}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="GitHub"
@@ -119,7 +108,7 @@ const Hero = () => {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/nikhil-thapa-23317918a/"
+              href={person.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
